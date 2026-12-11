@@ -19,7 +19,8 @@ export default function Works() {
 		{
 			name: 'TECHUB',
 			description: 'My online tech store in Panama, live at techubpa.com.',
-			bgPhoto: 'works-techub.gif',
+			bgPhoto: 'works-techub-poster.webp',
+			video: 'works-techub.mp4',
 			bgPosition: 'top' as const,
 			tags: ['SvelteKit', 'TypeScript', 'Figma', 'Claude Code'],
 			about:
@@ -29,7 +30,7 @@ export default function Works() {
 		{
 			name: 'Art Gallery Website',
 			description: 'Website for the paintings of an artist.',
-			bgPhoto: 'work-art-gallery.png',
+			bgPhoto: 'work-art-gallery.webp',
 			tags: ['React', 'Javascript', 'Scss', 'Html'],
 			about:
 				'Art Gallery Website was a university project where I was tasked with building a website that integrated an AWS service. I created an online portfolio to showcase my dad’s paintings, allowing visitors to view his artwork and contact him for commissions. The site is currently deprecated due to the discontinuation of the AWS hosting service.',
@@ -50,7 +51,8 @@ export default function Works() {
 		{
 			name: 'One Portfolio By Diego Burgos',
 			description: 'My personal portfolio website.',
-			bgPhoto: 'works-diego-portfolio.gif',
+			bgPhoto: 'works-diego-portfolio-poster.webp',
+			video: 'works-diego-portfolio.mp4',
 			tags: ['Next.js', 'Javascript', 'Tailwind'],
 			about:
 				'I designed and developed my personal portfolio website with a focus on simplicity, clean layout, and intuitive navigation. My goal was to create a modern and distinctive design that incorporates current 2025 design trends, including subtle motion elements and interactive visuals.',

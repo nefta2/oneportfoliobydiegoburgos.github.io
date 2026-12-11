@@ -10,6 +10,7 @@ interface itemProps {
 	name: string;
 	description: string;
 	bgPhoto: string;
+	video?: string;
 	tags: string[];
 	about?: string;
 	github?: string;

@@ -49,6 +49,12 @@ Shared, non-component modules:
 
 Content is hardcoded inline in the page files (no CMS, no data layer). Adding a project = appending to the `works` array in `src/app/works/page.tsx` plus an image in `public/`.
 
+**Media budget — this once cost 14 MB and 15 s on 4G for `/works`.** Never drop a raw export into `public/`:
+- Stills: WebP, at most ~2000px wide (the largest a card or tile is ever drawn at 2x), no alpha unless used. Gallery cards render through `next/image` (`fill` + `sizes`), so it also serves resized AVIF/WebP per device.
+- Animations: never GIF. Encode a looping H.264 MP4 (`-movflags +faststart`, no audio) plus a WebP poster frame, and set `video` + `bgPhoto` (the poster) on the item. `CardVideo` in `gallery-item.tsx` handles autoplay and reduced motion.
+- Home tiles use CSS backgrounds in `globals.css` (`tile-*.webp`), which bypass `next/image` — pre-size those by hand.
+- `next.config.ts` gives `public/` media a 1-day cache. Filenames aren't hashed, so to replace an asset immediately, give the new file a new name.
+
 Storybook covers only `white-button` and `navigation-bar`. `src/stories/` is untouched CRA-style scaffolding — ignore it, don't build on it.
 
 ## Design system — do not change the style

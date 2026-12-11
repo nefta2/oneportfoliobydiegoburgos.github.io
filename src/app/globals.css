@@ -252,7 +252,7 @@ html {
 }
 
 .about-image::after {
-	background-image: url('/about-me.jpg');
+	background-image: url('/tile-about.webp');
 	background-position: 30% 70%;
 }
 
@@ -261,7 +261,7 @@ html {
 }
 
 .works-image::after {
-	background-image: url('/works-image.png');
+	background-image: url('/tile-works.webp');
 }
 
 .contact-me::before {
@@ -269,7 +269,7 @@ html {
 }
 
 .contact-me::after {
-	background-image: url('/contact-me.jpeg');
+	background-image: url('/tile-contact.webp');
 }
 
 /*

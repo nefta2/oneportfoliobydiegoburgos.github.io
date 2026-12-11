@@ -11,15 +11,69 @@ import {
 	useDismiss,
 } from '@floating-ui/react';
 import SideInfoBar from './side-info-bar';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
 import { DURATION, EASE_IN, EASE_OUT, riseVariants } from '../motion';
 import { useIsMobileViewport, usePrefersReducedMotion } from '../hooks';
 
+/**
+ * A looping screen recording. Replaces GIFs: the same footage as H.264 is
+ * about a fifth of the bytes and sharper.
+ *
+ * `muted` + `playsInline` are what let browsers (iOS included) autoplay it.
+ * React doesn't reliably reflect `muted` into the server-rendered attribute,
+ * so it's set on the element and playback is started from an effect.
+ * Reduced-motion visitors get the poster frame and no playback.
+ */
+function CardVideo({
+	src,
+	poster,
+	className,
+	reduceMotion,
+}: {
+	src: string;
+	poster: string;
+	className: string;
+	reduceMotion: boolean;
+}) {
+	const ref = useRef<HTMLVideoElement>(null);
+
+	useEffect(() => {
+		const video = ref.current;
+		if (!video) return;
+		video.muted = true;
+		if (reduceMotion) {
+			video.pause();
+			video.currentTime = 0;
+		} else {
+			// A rejected play() (e.g. data-saver mode) just leaves the poster up.
+			video.play().catch(() => {});
+		}
+	}, [reduceMotion]);
+
+	return (
+		<video
+			ref={ref}
+			className={className}
+			src={src}
+			poster={poster}
+			muted
+			loop
+			playsInline
+			preload="auto"
+			aria-hidden="true"
+		/>
+	);
+}
+
 interface itemProps {
 	name: string;
 	description: string;
+	/** Still image; for a `video` item, the poster shown until it plays. */
 	bgPhoto: string;
+	/** Optional looping screen recording (MP4) shown instead of the still. */
+	video?: string;
 	tags: string[];
 	about?: string;
 	github?: string;
@@ -68,6 +122,9 @@ export default function GalleryItem({
 	/** `(01)`, `(02)` … — the parenthetical index motif from the homepage tiles. */
 	const label = `(${String(index + 1).padStart(2, '0')})`;
 
+	const objectPosition =
+		item.bgPosition === 'top' ? 'object-top' : 'object-center';
+
 	const panelBody = (
 		<SideInfoBar
 			title={item.name}
@@ -101,12 +158,28 @@ export default function GalleryItem({
 				    rounded corners or the overlay copy with it. The zoom grows from the
 				    top-left corner so a screenshot's header and logo — always top-left on
 				    a website — never get pushed out of the frame. */}
-				<span
-					className={`block absolute inset-0 bg-cover ${
-						item.bgPosition === 'top' ? 'bg-top' : 'bg-center'
-					} origin-top-left transition-transform duration-700 ease-editorial group-hover:scale-[1.06]`}
-					style={{ backgroundImage: `url(/${item.bgPhoto})` }}
-				/>
+				<span className="block absolute inset-0 origin-top-left transition-transform duration-700 ease-editorial group-hover:scale-[1.06]">
+					{item.video ? (
+						<CardVideo
+							src={`/${item.video}`}
+							poster={`/${item.bgPhoto}`}
+							className={`absolute inset-0 h-full w-full object-cover ${objectPosition}`}
+							reduceMotion={reduceMotion}
+						/>
+					) : (
+						// `next/image`, not a CSS background: each device gets a copy
+						// resized for the card and re-encoded to AVIF/WebP, and cards
+						// below the fold load lazily.
+						<Image
+							src={`/${item.bgPhoto}`}
+							alt=""
+							fill
+							sizes="(min-width: 1024px) 50vw, 100vw"
+							priority={index < 2}
+							className={`object-cover ${objectPosition}`}
+						/>
+					)}
+				</span>
 
 				<span
 					className={`block absolute inset-0 bg-gradient-to-t from-black via-black/50 to-transparent transition-opacity duration-500 ease-editorial ${
