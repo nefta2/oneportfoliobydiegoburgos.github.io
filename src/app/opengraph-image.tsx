@@ -1,5 +1,5 @@
 import { ImageResponse } from 'next/og';
-import { AUTHOR_JOB_TITLE, SITE_NAME } from './site';
+import { AUTHOR_JOB_TITLE, AUTHOR_TAGLINE, SITE_NAME } from './site';
 
 export const alt = SITE_NAME;
 export const size = { width: 1200, height: 630 };
@@ -71,7 +71,18 @@ export default function OpengraphImage() {
 							color: '#898989',
 						}}
 					>
-						{AUTHOR_JOB_TITLE} — UI/UX Developer
+						{AUTHOR_JOB_TITLE}
+					</div>
+					<div
+						style={{
+							display: 'flex',
+							fontSize: 22,
+							letterSpacing: 2,
+							color: '#6a6a6a',
+							marginTop: 12,
+						}}
+					>
+						{AUTHOR_TAGLINE}
 					</div>
 				</div>
 			</div>

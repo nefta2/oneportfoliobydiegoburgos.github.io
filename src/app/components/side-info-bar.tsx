@@ -3,11 +3,11 @@ import { Space_Grotesk } from 'next/font/google';
 import TagsGroup from './tags-group';
 import './gallery.css';
 import { ChevronDownIcon, ChevronLeftIcon } from '@heroicons/react/16/solid';
+import { GlobeAltIcon } from '@heroicons/react/24/outline';
 import Image from 'next/image';
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { DURATION, EASE_OUT, STAGGER } from '../motion';
-import { usePrefersReducedMotion } from '../hooks';
 
 const spaceGrotesk = Space_Grotesk({
 	weight: '400',
@@ -22,7 +22,15 @@ interface SideInfoBar {
 	github?: string;
 	close?: () => void;
 	figma?: string;
+	website?: string;
 	isMobile?: boolean;
+	/**
+	 * Passed in by the card rather than read here. This panel mounts fresh each
+	 * time it opens, so its own `usePrefersReducedMotion()` would report `false`
+	 * on the first render, set the blocks to `hidden`, then flip to `true` and
+	 * drop the variants — leaving every block stuck at opacity 0.
+	 */
+	reduceMotion?: boolean;
 }
 
 export default function SideInfoBar({
@@ -33,10 +41,11 @@ export default function SideInfoBar({
 	close,
 	github,
 	figma,
+	website,
 	isMobile,
+	reduceMotion = false,
 }: SideInfoBar) {
 	const sideBarRef = useRef<HTMLDivElement>(null);
-	const reduceMotion = usePrefersReducedMotion();
 
 	useEffect(() => {
 		if (!isMobile || !close) return;
@@ -151,6 +160,29 @@ export default function SideInfoBar({
 				</h3>
 				<TagsGroup tags={tags || []} />
 			</motion.div>
+
+			{/* Live site first: for a shipped product it is the strongest link. */}
+			{website && (
+				<motion.div
+					variants={reduceMotion ? undefined : block}
+					className="flex flex-col gap-2"
+				>
+					<h3>
+						<span className="text-[30px] font-bold flex flex-row gap-2 items-center">
+							<GlobeAltIcon className="w-5 h-5" aria-hidden="true" />
+							Website
+						</span>
+					</h3>
+					<a
+						href={website}
+						target="_blank"
+						rel="noopener noreferrer"
+						className="text-[#898989] hover:text-[#ededed] hover:underline underline-offset-4 text-[16px] lg:text-[18px] transition-colors duration-200 ease-editorial w-fit break-all"
+					>
+						{website.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+					</a>
+				</motion.div>
+			)}
 
 			{github && (
 				<motion.div

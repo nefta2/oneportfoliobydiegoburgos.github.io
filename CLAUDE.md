@@ -24,7 +24,7 @@ Everything lives under `src/app/`. Four routes, all statically renderable:
 | `/` | `src/app/page.tsx` | client — custom cursor + three hover-reveal tiles |
 | `/about` | `src/app/about/page.tsx` | server — bio + portrait, `Timeline` rows for experience + tech stacks |
 | `/works` | `src/app/works/page.tsx` | server — project data array → `Gallery` |
-| `/contact-me` | `src/app/contact-me/page.tsx` | server — oversized statement + three full-bleed channel rows |
+| `/contact-me` | `src/app/contact-me/page.tsx` | server — oversized statement + four full-bleed channel rows (email, phone, LinkedIn, GitHub) |
 
 `src/app/layout.tsx` mounts `NavigationBar` globally; the nav hides itself on `/` (`pathname === '/'` → `hidden`).
 

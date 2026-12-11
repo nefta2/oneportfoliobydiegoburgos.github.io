@@ -11,6 +11,7 @@ import {
 import Link from 'next/link';
 import { DURATION, EASE_OUT, SPRING_POINTER } from './motion';
 import { useHoverCapable, usePrefersReducedMotion } from './hooks';
+import { AUTHOR_JOB_TITLE } from './site';
 
 const spaceGrotesk = Space_Grotesk({
 	weight: '300',
@@ -210,6 +211,11 @@ export default function Home() {
 				</nav>
 
 				<h1 className="gradient-text flex flex-col justify-end  px-4 size-[-webkit-fill-available] tracking-[8px] sm:tracking-[25px] text-center sm:text-left text-transparent animate-gradient h-full sm:h-[60%]">
+					{/* Same `(EYEBROW)` treatment as every other page header. Solid
+					    muted colour, so it opts out of the parent's gradient clip. */}
+					<span className="block text-start text-[12px] lg:text-[14px] tracking-[0.3em] sm:tracking-[0.3em] uppercase text-[#898989] pb-3 lg:pb-5">
+						({AUTHOR_JOB_TITLE}){' '}
+					</span>
 					{HERO_LINES.map((line) => (
 						<span
 							key={line}

@@ -4,7 +4,9 @@ import './globals.css';
 import NavigationBar from './components/navigation-bar';
 import {
 	AUTHOR_JOB_TITLE,
+	AUTHOR_LOCATION,
 	AUTHOR_NAME,
+	CURRENT_EMPLOYER,
 	SITE_DESCRIPTION,
 	SITE_NAME,
 	SITE_URL,
@@ -28,7 +30,7 @@ export const metadata: Metadata = {
 	title: {
 		// `/` is a client component and cannot export metadata, so this default
 		// is the homepage's title.
-		default: `${AUTHOR_NAME} — ${AUTHOR_JOB_TITLE} & UI/UX Developer`,
+		default: `${AUTHOR_NAME} — ${AUTHOR_JOB_TITLE}`,
 		template: `%s — ${AUTHOR_NAME}`,
 	},
 	description: SITE_DESCRIPTION,
@@ -37,26 +39,31 @@ export const metadata: Metadata = {
 	creator: AUTHOR_NAME,
 	keywords: [
 		AUTHOR_NAME,
+		'product engineer',
 		'frontend developer',
 		'frontend engineer',
+		'React developer',
+		'UX engineering',
 		'UI/UX developer',
 		'React',
-		'Next.js',
 		'TypeScript',
+		'Next.js',
+		'Figma',
+		'AI-assisted development',
 		'portfolio',
 	],
 	alternates: { canonical: '/' },
 	openGraph: {
 		type: 'website',
 		siteName: SITE_NAME,
-		title: `${AUTHOR_NAME} — ${AUTHOR_JOB_TITLE} & UI/UX Developer`,
+		title: `${AUTHOR_NAME} — ${AUTHOR_JOB_TITLE}`,
 		description: SITE_DESCRIPTION,
 		url: SITE_URL,
 		locale: 'en_US',
 	},
 	twitter: {
 		card: 'summary_large_image',
-		title: `${AUTHOR_NAME} — ${AUTHOR_JOB_TITLE} & UI/UX Developer`,
+		title: `${AUTHOR_NAME} — ${AUTHOR_JOB_TITLE}`,
 		description: SITE_DESCRIPTION,
 	},
 	robots: {
@@ -84,6 +91,13 @@ const personJsonLd = {
 	name: AUTHOR_NAME,
 	url: SITE_URL,
 	jobTitle: AUTHOR_JOB_TITLE,
+	worksFor: { '@type': 'Organization', name: CURRENT_EMPLOYER },
+	alumniOf: {
+		'@type': 'CollegeOrUniversity',
+		name: 'Technological University of Panama',
+	},
+	homeLocation: { '@type': 'Place', name: AUTHOR_LOCATION },
+	knowsLanguage: ['es', 'en'],
 	description: SITE_DESCRIPTION,
 	image: `${SITE_URL}/about-me.jpg`,
 	sameAs: [SOCIAL_LINKS.github, SOCIAL_LINKS.linkedin],

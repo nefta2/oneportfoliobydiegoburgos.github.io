@@ -10,12 +10,22 @@ const spaceGrotesk = Space_Grotesk({
 export const metadata: Metadata = {
 	title: 'Works',
 	description:
-		'Selected frontend and UI/UX work by Diego Burgos — websites and app prototypes built with React, Next.js, Tailwind CSS and Figma.',
+		'Selected product, frontend and UI/UX work by Diego Burgos — including TECHUB, a live e-commerce store built with SvelteKit and TypeScript, plus websites and app prototypes built with React, Next.js, Tailwind CSS and Figma.',
 	alternates: { canonical: '/works' },
 };
 
 export default function Works() {
 	const works = [
+		{
+			name: 'TECHUB',
+			description: 'My online tech store in Panama, live at techubpa.com.',
+			bgPhoto: 'works-techub.gif',
+			bgPosition: 'top' as const,
+			tags: ['SvelteKit', 'TypeScript', 'Figma', 'Claude Code'],
+			about:
+				'TECHUB is my own e-commerce business: an online store selling computers, audio, monitors, networking, video surveillance and point-of-sale equipment across Panama, at prices compared with the market every day. I designed the UI/UX in Figma and built the frontend in SvelteKit and TypeScript using AI-assisted development with Claude Code. The storefront includes category and brand browsing, search, a gift guide with budget filters, a guided laptop-picker quiz, a cart, and light and dark themes.',
+			website: 'https://techubpa.com/',
+		},
 		{
 			name: 'Art Gallery Website',
 			description: 'Website for the paintings of an artist.',
@@ -54,7 +64,7 @@ export default function Works() {
 			<PageHeader
 				eyebrow="Works"
 				title="Selected work."
-				intro="University projects, design prototypes, and the site you’re on. Click any card for the full story."
+				intro="A live store I designed and built, university projects, design prototypes, and the site you’re on. Click any card for the full story."
 			/>
 
 			{/* The grid keeps its images deliberately: on a works page the screenshots

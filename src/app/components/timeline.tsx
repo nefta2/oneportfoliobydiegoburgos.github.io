@@ -6,7 +6,11 @@ import { usePrefersReducedMotion } from '../hooks';
 interface TimelineItem {
 	title: string;
 	year?: string | number;
-	description: string;
+	/** Muted line under the title — a role, an institution, a project list. */
+	subtitle?: string;
+	description?: string;
+	/** Rendered as a real list under the description. */
+	points?: string[];
 }
 
 interface TimelineProps {
@@ -45,7 +49,9 @@ export default function Timeline({ data }: TimelineProps) {
 				</span>
 
 				<div className="flex flex-1 flex-col gap-3 lg:gap-4">
-					<div className="flex items-baseline justify-between gap-4">
+					{/* Stacks on phones: full month ranges are too wide to share a
+					    line with a long company name at 375px. */}
+					<div className="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
 						<h3 className="uppercase text-[22px] sm:text-[28px] lg:text-[36px] leading-none">
 							{entry.title}
 						</h3>
@@ -55,9 +61,28 @@ export default function Timeline({ data }: TimelineProps) {
 							</span>
 						)}
 					</div>
-					<p className="max-w-[75ch] text-[14px] lg:text-[16px] text-[#898989]">
-						{entry.description}
-					</p>
+					{entry.subtitle && (
+						<p className="text-[12px] lg:text-[14px] tracking-[0.25em] uppercase text-[#ededed]">
+							{entry.subtitle}
+						</p>
+					)}
+					{entry.description && (
+						<p className="max-w-[75ch] text-[14px] lg:text-[16px] text-[#898989]">
+							{entry.description}
+						</p>
+					)}
+					{entry.points && entry.points.length > 0 && (
+						<ul className="flex max-w-[75ch] flex-col gap-2 text-[14px] lg:text-[16px] text-[#898989]">
+							{entry.points.map((point) => (
+								<li key={point} className="flex gap-3">
+									<span aria-hidden="true" className="shrink-0">
+										—
+									</span>
+									<span>{point}</span>
+								</li>
+							))}
+						</ul>
+					)}
 				</div>
 			</div>
 		</motion.li>

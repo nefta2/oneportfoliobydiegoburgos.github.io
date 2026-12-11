@@ -24,6 +24,13 @@ interface itemProps {
 	about?: string;
 	github?: string;
 	figma?: string;
+	/** Live site URL. */
+	website?: string;
+	/**
+	 * Which edge of the image survives when the card's shape doesn't match it.
+	 * `top` for website captures, whose header and logo must never be cropped.
+	 */
+	bgPosition?: 'top' | 'center';
 }
 
 export default function GalleryItem({
@@ -70,7 +77,9 @@ export default function GalleryItem({
 			close={() => setIsOpen(false)}
 			github={item.github}
 			figma={item.figma}
+			website={item.website}
 			isMobile={isMobile}
+			reduceMotion={reduceMotion}
 		/>
 	);
 
@@ -89,9 +98,13 @@ export default function GalleryItem({
 				className="group relative block w-full h-[400px] rounded-lg overflow-hidden text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
 			>
 				{/* Its own layer so the photo can scale without dragging the card's
-				    rounded corners or the overlay copy with it. */}
+				    rounded corners or the overlay copy with it. The zoom grows from the
+				    top-left corner so a screenshot's header and logo — always top-left on
+				    a website — never get pushed out of the frame. */}
 				<span
-					className="block absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-editorial group-hover:scale-[1.06]"
+					className={`block absolute inset-0 bg-cover ${
+						item.bgPosition === 'top' ? 'bg-top' : 'bg-center'
+					} origin-top-left transition-transform duration-700 ease-editorial group-hover:scale-[1.06]`}
 					style={{ backgroundImage: `url(/${item.bgPhoto})` }}
 				/>
 

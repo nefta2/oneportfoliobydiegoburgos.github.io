@@ -1,7 +1,13 @@
 import type { Metadata } from 'next';
 import { Space_Grotesk } from 'next/font/google';
 import Image from 'next/image';
-import { SOCIAL_LINKS } from '../site';
+import { EnvelopeIcon, PhoneIcon } from '@heroicons/react/24/outline';
+import {
+	AUTHOR_JOB_TITLE,
+	AUTHOR_LOCATION,
+	CONTACT,
+	SOCIAL_LINKS,
+} from '../site';
 import Reveal, { RevealItem } from '../components/reveal';
 import PageHeader from '../components/page-header';
 
@@ -12,33 +18,45 @@ const spaceGrotesk = Space_Grotesk({
 
 export const metadata: Metadata = {
 	title: 'Contact Me',
-	description:
-		'Get in touch with Diego Burgos, frontend engineer and UI/UX developer, on GitHub, LinkedIn or WhatsApp.',
+	description: `Get in touch with Diego Burgos, ${AUTHOR_JOB_TITLE} and frontend developer based in ${AUTHOR_LOCATION}, by email, phone, LinkedIn or GitHub.`,
 	alternates: { canonical: '/contact-me' },
 };
 
 /**
  * `meta` is the handle shown on the right of each row. Every value is derived
  * from the URL it sits next to — nothing here is decorative copy.
+ *
+ * `external` rows open in a new tab; `mailto:` / `tel:` rows hand off to the
+ * visitor's mail or phone app in place.
  */
 const CHANNELS = [
+	{
+		href: `mailto:${CONTACT.email}`,
+		label: 'Email',
+		meta: CONTACT.email,
+		icon: EnvelopeIcon,
+		external: false,
+	},
+	{
+		href: CONTACT.phoneHref,
+		label: 'Phone',
+		meta: CONTACT.phoneDisplay,
+		icon: PhoneIcon,
+		external: false,
+	},
+	{
+		href: SOCIAL_LINKS.linkedin,
+		label: 'Linkedin',
+		meta: 'in/dnba',
+		src: '/InBug-White.png',
+		external: true,
+	},
 	{
 		href: SOCIAL_LINKS.github,
 		label: 'Github',
 		meta: '@nefta2',
 		src: '/github-mark-white.png',
-	},
-	{
-		href: SOCIAL_LINKS.linkedin,
-		label: 'Linkedin',
-		meta: 'Diego Burgos',
-		src: '/InBug-White.png',
-	},
-	{
-		href: SOCIAL_LINKS.whatsapp,
-		label: 'Whatsapp',
-		meta: '+507 6833 5788',
-		src: '/whats-logo.png',
+		external: true,
 	},
 ];
 
@@ -50,7 +68,7 @@ export default function ContactMe() {
 			<PageHeader
 				eyebrow="Contact me"
 				title="Let’s make something."
-				intro="Three ways to reach me. Pick whichever is easiest — I answer to all of them."
+				intro={`Four ways to reach me from ${AUTHOR_LOCATION}. Pick whichever is easiest — I answer to all of them.`}
 			/>
 
 			{/*
@@ -64,7 +82,7 @@ export default function ContactMe() {
 				amount={0.1}
 				className="w-full border-b-[0.5px] border-white"
 			>
-				{CHANNELS.map(({ href, label, meta, src }, i) => (
+				{CHANNELS.map(({ href, label, meta, src, icon: Icon, external }, i) => (
 					<RevealItem
 						as="li"
 						key={label}
@@ -72,8 +90,9 @@ export default function ContactMe() {
 					>
 						<a
 							href={href}
-							target="_blank"
-							rel="noopener noreferrer me"
+							{...(external
+								? { target: '_blank', rel: 'noopener noreferrer me' }
+								: {})}
 							// `isolate` keeps the logo's difference blend inside the row, so
 							// it reads white against the page and black once the fill is
 							// under it.
@@ -126,15 +145,24 @@ export default function ContactMe() {
 									{/* Decorative: the row is already labelled by its text. The
 									    logos are white PNGs, so without the row's blend they
 									    would vanish the moment the fill passed under them. */}
-									<Image
-										src={src}
-										alt=""
-										aria-hidden="true"
-										width={32}
-										height={32}
-										className="h-6 lg:h-8 w-auto object-contain"
-										priority
-									/>
+									{Icon ? (
+										<Icon
+											aria-hidden="true"
+											className="h-6 lg:h-8 w-6 lg:w-8 text-white"
+										/>
+									) : (
+										src && (
+											<Image
+												src={src}
+												alt=""
+												aria-hidden="true"
+												width={32}
+												height={32}
+												className="h-6 lg:h-8 w-auto object-contain"
+												priority
+											/>
+										)
+									)}
 								</span>
 							</span>
 						</a>

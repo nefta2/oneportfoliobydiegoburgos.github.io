@@ -14,6 +14,8 @@ interface itemProps {
 	about?: string;
 	github?: string;
 	figma?: string;
+	website?: string;
+	bgPosition?: 'top' | 'center';
 }
 
 interface GalleryProps {
