@@ -1,6 +1,10 @@
+import path from 'node:path';
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+	// The parent `Portfolio 2025/` folder has its own stray lockfile, which made
+	// Next 15.5 guess that folder as the workspace root. This repo is the root.
+	outputFileTracingRoot: path.join(__dirname),
 	images: {
 		// Serve AVIF where the browser supports it, WebP otherwise.
 		formats: ['image/avif', 'image/webp'],
