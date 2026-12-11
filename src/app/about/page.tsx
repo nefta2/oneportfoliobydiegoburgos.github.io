@@ -74,7 +74,7 @@ const technicalSkills = [
 	{
 		title: 'Frameworks & Libraries',
 		description:
-			'React, Next.js, Vite, Tailwind CSS, TanStack Table, Floating UI.',
+			'React, Next.js, SvelteKit, Vite, Tailwind CSS, TanStack Table, Floating UI.',
 	},
 	{
 		title: 'Design',
